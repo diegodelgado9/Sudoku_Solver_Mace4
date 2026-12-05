@@ -1,0 +1,91 @@
+assign(domain_size, 9).
+set(arithmetic).
+
+formulas(assumptions).
+
+% Predicado Celda(x,y,v): la celda en fila x, columna y tiene valor v
+
+% 1. Cada celda tiene un único valor
+all x all y exists v (Celda(x,y,v)).
+all x all y all v1 all v2 ((Celda(x,y,v1) & Celda(x,y,v2)) -> v1 = v2).
+
+% 2. Cada valor aparece exactamente una vez por fila
+all x all v exists y (Celda(x,y,v)).
+all x all v all y1 all y2 ((Celda(x,y1,v) & Celda(x,y2,v)) -> y1 = y2).
+
+% 3. Cada valor aparece exactamente una vez por columna
+all y all v exists x (Celda(x,y,v)).
+all y all v all x1 all x2 ((Celda(x1,y,v) & Celda(x2,y,v)) -> x1 = x2).
+
+% 4. Cada valor aparece exactamente una vez por región
+all r all v exists x exists y (Region(x,y,r) & Celda(x,y,v)).
+all r all v all x1 all y1 all x2 all y2 (
+    (Celda(x1,y1,v) & Celda(x2,y2,v) & Region(x1,y1,r) & Region(x2,y2,r)) -> 
+    (x1 = x2 & y1 = y2)
+).
+
+% ==========================================
+% Regiones 3x3 clásicas para Sudoku 9x9
+% Región 0
+Region(0,0,0). Region(0,1,0). Region(0,2,0).
+Region(1,0,0). Region(1,1,0). Region(1,2,0).
+Region(2,0,0). Region(2,1,0). Region(2,2,0).
+
+% Región 1
+Region(0,3,1). Region(0,4,1). Region(0,5,1).
+Region(1,3,1). Region(1,4,1). Region(1,5,1).
+Region(2,3,1). Region(2,4,1). Region(2,5,1).
+
+% Región 2
+Region(0,6,2). Region(0,7,2). Region(0,8,2).
+Region(1,6,2). Region(1,7,2). Region(1,8,2).
+Region(2,6,2). Region(2,7,2). Region(2,8,2).
+
+% Región 3
+Region(3,0,3). Region(3,1,3). Region(3,2,3).
+Region(4,0,3). Region(4,1,3). Region(4,2,3).
+Region(5,0,3). Region(5,1,3). Region(5,2,3).
+
+% Región 4
+Region(3,3,4). Region(3,4,4). Region(3,5,4).
+Region(4,3,4). Region(4,4,4). Region(4,5,4).
+Region(5,3,4). Region(5,4,4). Region(5,5,4).
+
+% Región 5
+Region(3,6,5). Region(3,7,5). Region(3,8,5).
+Region(4,6,5). Region(4,7,5). Region(4,8,5).
+Region(5,6,5). Region(5,7,5). Region(5,8,5).
+
+% Región 6
+Region(6,0,6). Region(6,1,6). Region(6,2,6).
+Region(7,0,6). Region(7,1,6). Region(7,2,6).
+Region(8,0,6). Region(8,1,6). Region(8,2,6).
+
+% Región 7
+Region(6,3,7). Region(6,4,7). Region(6,5,7).
+Region(7,3,7). Region(7,4,7). Region(7,5,7).
+Region(8,3,7). Region(8,4,7). Region(8,5,7).
+
+% Región 8
+Region(6,6,8). Region(6,7,8). Region(6,8,8).
+Region(7,6,8). Region(7,7,8). Region(7,8,8).
+Region(8,6,8). Region(8,7,8). Region(8,8,8).
+
+% ==========================================
+% Pistas iniciales del Sudoku (ejemplo)
+%Celda(0,0,4). Celda(0,1,2). Celda(0,4,6).
+
+% Pistas iniciales del Sudoku (0-indexado: valores de 0 a 8)
+Celda(0,0,4). Celda(0,1,2). Celda(0,4,5).
+Celda(1,0,0). Celda(1,3,4). Celda(1,5,6).
+Celda(2,1,5). Celda(2,2,6). Celda(2,6,7).
+Celda(3,0,5). Celda(3,3,0). Celda(3,6,4).
+Celda(4,1,0). Celda(4,7,8).
+Celda(5,2,7). Celda(5,5,2). Celda(5,8,5).
+Celda(6,2,5). Celda(6,6,6). Celda(6,7,7).
+Celda(7,3,6). Celda(7,5,3). Celda(7,8,0).
+Celda(8,4,1). Celda(8,7,2). Celda(8,8,3).
+
+
+end_of_list.
+

@@ -37,15 +37,25 @@ sudoku-solver-mace4/
 
 ## 🛠️ Prerequisites
 
-- **Mace4** (included in the `prover9` package)
+- **Mace4** (part of the [Prover9/Mace4 (LADR)](https://www.cs.unm.edu/~mccune/prover9/) suite)
 - **Python 3**
 
-On Ubuntu/Debian:
-
+### On Ubuntu 22.04 or earlier
 ```bash
 sudo apt update
 sudo apt install prover9 python3
 ```
+
+### On Ubuntu 24.04+ (build from source)
+Since `prover9` is no longer available in the default Ubuntu 24.04 repositories, install it from source:
+
+```bash
+wget [https://www.cs.unm.edu/~mccune/prover9/download/LADR-2009-11A.tar.gz](https://www.cs.unm.edu/~mccune/prover9/download/LADR-2009-11A.tar.gz)
+tar -xzf LADR-2009-11A.tar.gz && cd LADR-2009-11A
+make all
+sudo cp bin/mace4 /usr/local/bin/
+```
+*(If compilation fails with a `multiple definition` error on newer GCC versions, run `make clean && make all CFLAGS="-O -fcommon"` instead.)*
 
 ---
 
