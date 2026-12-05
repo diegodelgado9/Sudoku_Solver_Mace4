@@ -7,7 +7,7 @@ A 9x9 Sudoku solver modeled in **First-Order Logic (FOL)** using **Mace4** (from
 ## 📁 Repository Structure
 
 ```text
-sudoku-solver-mace4/
+Sudoku_Solver_Mace4/
 ├── sudoku.in           # First-Order Logic axioms, 3x3 regions, and initial clues
 ├── mostrar_sudoku.py   # Python script to parse Mace4 output and print the 9x9 grid
 └── README.md
@@ -90,3 +90,11 @@ python3 mostrar_sudoku.py
 ```
 
 To solve a different Sudoku, edit the initial `Celda(row, col, value).` clues at the bottom of `sudoku.in` (remembering that rows, columns, and values are 0-indexed from `0` to `8`) and re-run the two commands above.
+
+---
+
+## ✒️ Authors
+
+- **Diego Delgado Pérez** ([@diegodelgado9](https://github.com/diegodelgado9))
+- **Nicolás David Manjarrés Weninger** ([@Nicolssxn](https://github.com/Nicolssxn))
+- **Course:** Logic and Discrete Methods — University of Granada (UGR)
